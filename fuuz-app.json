@@ -8,11 +8,11 @@
   "category": "TODO: e.g. MES, Quality, Maintenance",
   "tags": [],
   "version": "0.1.0",
-  "environment": "build",
+  "environment": "production",
   "fuuz": {
     "enterprise": "TODO: enterprise",
-    "environment": "TODO: e.g. build.acme",
-    "tenant": "TODO: build tenant id"
+    "environment": "TODO: e.g. acme",
+    "tenant": "TODO: production tenant id"
   },
   "status": "in-development",
   "publisher": {
