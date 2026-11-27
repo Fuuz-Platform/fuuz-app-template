@@ -1,0 +1,24 @@
+# Checks fuuz-app.json (the app's marketplace listing) on each environment branch.
+name: Check marketplace listing
+
+on:
+  push:
+    branches: [build, qa, production]
+  pull_request:
+    branches: [build, qa, production]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The template itself holds placeholders; apps made from it are checked.
+    if: github.repository != 'Fuuz-Platform/fuuz-app-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check fuuz-app.json
+        run: node scripts/check-fuuz-app.mjs "${{ github.base_ref || github.ref_name }}"

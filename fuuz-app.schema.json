@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://accelerators.fuuz.com/fuuz-app-template/fuuz-app.schema.json",
+  "title": "Fuuz app listing",
+  "description": "What the Fuuz app marketplace lists for this app in one environment. Each environment branch (build, qa, production) has its own fuuz-app.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "summary", "version", "environment", "fuuz", "status", "publisher"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$",
+      "description": "Stable id of the app, the same on every branch: lowercase letters, digits and hyphens."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name shown in the listing." },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 160, "description": "One sentence: what the app does, for whom." },
+    "description": { "type": "string", "description": "The longer description, in Markdown." },
+    "category": {
+      "type": "string",
+      "description": "The marketplace section, e.g. MES, Quality, Maintenance, Warehouse, Integration, Analytics."
+    },
+    "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 20, "uniqueItems": true },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$",
+      "description": "The app's version in this environment (semantic versioning)."
+    },
+    "environment": {
+      "enum": ["build", "qa", "production"],
+      "description": "Which environment this branch is. Must match the branch name."
+    },
+    "fuuz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enterprise", "tenant"],
+      "description": "Where this environment's app runs.",
+      "properties": {
+        "enterprise": { "type": "string", "minLength": 1, "description": "The Fuuz enterprise, e.g. acme." },
+        "environment": { "type": "string", "description": "The enterprise's environment slug, e.g. build.acme, qa.acme, acme." },
+        "tenant": { "type": "string", "minLength": 1, "description": "The tenant id (not the display name)." },
+        "applicationId": { "type": "string", "description": "The app's id in Fuuz, once it exists." },
+        "minPlatformVersion": { "type": "string", "description": "The oldest Fuuz platform version the app works on." }
+      }
+    },
+    "status": {
+      "enum": ["in-development", "in-review", "published", "deprecated"],
+      "description": "Where this environment's listing stands."
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "format": "email" }
+      }
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "format": "email" }
+      }
+    },
+    "license": { "type": "string", "description": "SPDX id or a short licence name." },
+    "homepage": { "type": "string", "format": "uri" },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": { "type": "string", "description": "Path in this repository, e.g. media/icon.png (square, at least 256 px)." },
+        "screenshots": { "type": "array", "items": { "type": "string" }, "maxItems": 10, "description": "Paths in this repository." }
+      }
+    },
+    "contents": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the app installs, as the listing shows it.",
+      "properties": {
+        "dataModels": { "type": "array", "items": { "type": "string" } },
+        "flows": { "type": "array", "items": { "type": "string" } },
+        "screens": { "type": "array", "items": { "type": "string" } },
+        "documents": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "releaseNotes": { "type": "string", "description": "What changed in this version, in Markdown." }
+  }
+}

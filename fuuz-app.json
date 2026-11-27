@@ -1,0 +1,24 @@
+{
+  "$schema": "./fuuz-app.schema.json",
+  "schemaVersion": 1,
+  "id": "my-fuuz-app",
+  "name": "TODO: app name",
+  "summary": "TODO: one sentence on what the app does, and for whom.",
+  "description": "TODO: a longer description, in Markdown.",
+  "category": "TODO: e.g. MES, Quality, Maintenance",
+  "tags": [],
+  "version": "0.1.0",
+  "environment": "build",
+  "fuuz": {
+    "enterprise": "TODO: enterprise",
+    "environment": "TODO: e.g. build.acme",
+    "tenant": "TODO: build tenant id"
+  },
+  "status": "in-development",
+  "publisher": {
+    "name": "TODO: publisher"
+  },
+  "media": {
+    "screenshots": []
+  }
+}
