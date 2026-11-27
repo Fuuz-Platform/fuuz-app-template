@@ -8,13 +8,13 @@
   "category": "TODO: e.g. MES, Quality, Maintenance",
   "tags": [],
   "version": "0.1.0",
-  "environment": "build",
+  "environment": "qa",
   "fuuz": {
     "enterprise": "TODO: enterprise",
-    "environment": "TODO: e.g. build.acme",
-    "tenant": "TODO: build tenant id"
+    "environment": "TODO: e.g. qa.acme",
+    "tenant": "TODO: qa tenant id"
   },
-  "status": "in-development",
+  "status": "in-review",
   "publisher": {
     "name": "TODO: publisher"
   },
